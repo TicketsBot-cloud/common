@@ -5,7 +5,7 @@ go 1.26.0
 // replace github.com/TicketsBot-cloud/database => ../database
 
 require (
-	github.com/TicketsBot-cloud/database v0.0.0-20261125210836-e9dee689b8ff
+	github.com/TicketsBot-cloud/database v0.0.0-20261220104653-8759c7cd0f8f
 	github.com/TicketsBot-cloud/gdl v0.0.0-20260306134952-cccb0116fef6
 	github.com/getsentry/sentry-go v0.21.0
 	github.com/go-redis/redis/v8 v8.11.3
@@ -46,10 +46,10 @@ require (
 	github.com/tatsuworks/czlib v0.0.0-20190916144400-8a51758ea0d9 // indirect
 	github.com/tmaxmax/go-sse v0.10.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/exp v0.0.0-20241108190413-2d47ceb2692f // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	nhooyr.io/websocket v1.8.4 // indirect
 )
