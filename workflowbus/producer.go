@@ -75,10 +75,11 @@ func (p *Producer) Emit(_ context.Context, triggerType string, guildId uint64, c
 		defer cancel()
 
 		err := p.redis.XAdd(ctx, &redis.XAddArgs{
-			Stream:       TopicWorkflowTriggers,
-			MaxLenApprox: maxLenApproxWorkflows,
-			ID:           "*",
-			Values:       map[string]interface{}{"data": string(envBytes)},
+			Stream: TopicWorkflowTriggers,
+			MaxLen: maxLenApproxWorkflows,
+			Approx: true,
+			ID:     "*",
+			Values: map[string]interface{}{"data": string(envBytes)},
 		}).Err()
 
 		if err != nil && p.logger != nil {

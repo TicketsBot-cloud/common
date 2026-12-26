@@ -14,10 +14,11 @@ func (c *Client) ProduceSync(ctx context.Context, stream string, message []byte)
 	c.logger.Debug("Producing message", zap.String("stream", stream), zap.ByteString("message", message))
 
 	return c.redis.XAdd(ctx, &redis.XAddArgs{
-		Stream:       stream,
-		MaxLenApprox: defaultMaxLenApprox,
-		ID:           "*",
-		Values:       map[string]interface{}{"data": string(message)},
+		Stream: stream,
+		MaxLen: defaultMaxLenApprox,
+		Approx: true,
+		ID:     "*",
+		Values: map[string]interface{}{"data": string(message)},
 	}).Err()
 }
 

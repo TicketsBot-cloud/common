@@ -1,9 +1,11 @@
 package collections
 
 import (
-	"github.com/stretchr/testify/assert"
+	"encoding/json"
 	"sort"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestAdd(t *testing.T) {
@@ -64,7 +66,9 @@ func TestMarshalJson(t *testing.T) {
 	bytes, err := s.MarshalJSON()
 	assert.NoError(t, err)
 
-	assert.EqualValues(t, "[1,2,3]", string(bytes))
+	var values []int
+	assert.NoError(t, json.Unmarshal(bytes, &values))
+	assert.ElementsMatch(t, []int{1, 2, 3}, values)
 }
 
 func TestUnmarshalJson(t *testing.T) {

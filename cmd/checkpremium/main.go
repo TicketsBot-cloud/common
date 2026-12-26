@@ -19,15 +19,13 @@ func main() {
 	flag.Parse()
 
 	client := createClient()
-	tier, src, err := client.GetTierByGuildIdWithSource(*guildId, os.Getenv("BOT_TOKEN"), nil)
+	tier, src, err := client.GetTierByGuildIdWithSource(context.Background(), *guildId, os.Getenv("BOT_TOKEN"), nil)
 	must(err)
 
 	fmt.Printf("%s via %s\n", tier, src)
 }
 
 func createClient() *premium.PremiumLookupClient {
-	patreonClient := premium.NewPatreonClient(os.Getenv("PATREON_URL"), os.Getenv("PATREON_KEY"))
-
 	redisClient := redis.NewClient(&redis.Options{
 		Network:  "tcp",
 		Addr:     os.Getenv("REDIS_ADDR"),
@@ -52,7 +50,7 @@ func createClient() *premium.PremiumLookupClient {
 
 	dbClient := database.NewDatabase(dbPool)
 
-	return premium.NewPremiumLookupClient(patreonClient, redisClient, &cacheClient, dbClient)
+	return premium.NewPremiumLookupClient(redisClient, &cacheClient, dbClient)
 }
 
 func must(err error) {
